@@ -1,0 +1,330 @@
+EVA2_9 ROL
+ANGIE ARELLANES
+MySQL Shell 26.7.1
+
+Copyright (c) 2016, 2026, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  SQL > \CONNECT --MC ROOT@LOCALHOST
+Unknown command: '\CONNECT --MC ROOT@LOCALHOST'
+ MySQL  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 31
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > create role "supervisores";
+Query OK, 0 rows affected (0.0323 sec)
+ MySQL  localhost:3306 ssl  SQL > use unidad1;
+Default schema set to `unidad1`.
+Fetching global names, object names from `unidad1` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  unidad1  SQL > show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| tallerbd2          |
+| tbd_exa1           |
+| unidad1            |
+| world              |
++--------------------+
+9 rows in set (0.0022 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > use tbd_exa1
+Default schema set to `tbd_exa1`.
+Fetching global names, object names from `tbd_exa1` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > use tbd_exa1;
+Default schema set to `tbd_exa1`.
+Fetching global names, object names from `tbd_exa1` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > show tables;
++---------------------+
+| Tables_in_tbd_exa1  |
++---------------------+
+| asignatura          |
+| asignatura_profesor |
+| colegio             |
+| editorial           |
+| libro               |
+| prestamo            |
+| profesor            |
++---------------------+
+7 rows in set (0.0044 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > grant select on tbd_exa1.profesor to "supervisores";
+Query OK, 0 rows affected (0.0149 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create user "usario_rol"@"localhost";
+Query OK, 0 rows affected (0.0101 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > grant "supervisores" to "usario_rol"@"localhost";
+Query OK, 0 rows affected (0.0084 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > \disconnect
+ MySQL  SQL > ;
+ERROR: Not connected.
+ MySQL  SQL > \connect --mc usario_rol@localhost
+Creating a Classic session to 'usario_rol@localhost'
+Please provide the password for 'usario_rol@localhost':
+Save password for 'usario_rol@localhost'? [Y]es/[N]o/Ne[v]er (default No): n
+Fetching global names for auto-completion... Press ^C to stop.
+Error during auto-completion cache update: Access denied; you need (at least one of) the PROCESS privilege(s) for this operation
+Your MySQL connection id is 32
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > ahow databases;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ahow databases' at line 1
+ MySQL  localhost:3306 ssl  SQL > show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| performance_schema |
++--------------------+
+2 rows in set (0.0041 sec)
+ MySQL  localhost:3306 ssl  SQL > \disconnect
+ MySQL  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 33
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > create role "administrativo"@"localhost";
+Query OK, 0 rows affected (0.0131 sec)
+ MySQL  localhost:3306 ssl  SQL > grant select on tb_exa1.profesor to "administrativo"@"localhost";
+ERROR: 1146 (42S02): Table 'tb_exa1.profesor' doesn't exist
+ MySQL  localhost:3306 ssl  SQL > use tbd_exa1;
+Default schema set to `tbd_exa1`.
+Fetching global names, object names from `tbd_exa1` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > grant select on tb_exa1.profesor to "administrativo"@"localhost";
+ERROR: 1146 (42S02): Table 'tb_exa1.profesor' doesn't exist
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > grant select on tbd_exa1.profesor to "administrativo"@"localhost";
+Query OK, 0 rows affected (0.0073 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > grant "administrativo" to "usario_rol"@"localhost";
+ERROR: 3523 (HY000): Unknown authorization ID `administrativo`@`%`
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > grant "administrativo"@"localhost to "usario_rol"@"localhost";
+                                         ">
+                                         "> ;
+                                         "> ;
+                                         ">
+                                         ">
+                                         ">
+                                         ">
+                                         ">
+                                         ">
+                                         "> ";
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'usario_rol"@"localhost";
+
+;
+;
+
+
+
+
+
+
+"' at line 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL >
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > grant "administrativo"@"localhost" to "usario_rol"@"localhost";
+Query OK, 0 rows affected (0.0062 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > \diconnect
+Unknown command: '\diconnect'
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > \connect --mc usario_rol@localhost
+Creating a Classic session to 'usario_rol@localhost'
+Please provide the password for 'usario_rol@localhost':
+Save password for 'usario_rol@localhost'? [Y]es/[N]o/Ne[v]er (default No): n
+Fetching global names for auto-completion... Press ^C to stop.
+Error during auto-completion cache update: Access denied; you need (at least one of) the PROCESS privilege(s) for this operation
+Closing old connection...
+Your MySQL connection id is 34
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| performance_schema |
++--------------------+
+2 rows in set (0.0030 sec)
+ MySQL  localhost:3306 ssl  SQL > \disconnect
+ MySQL  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 35
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > set global activate_all_roles_on_login=on;
+Query OK, 0 rows affected (0.0016 sec)
+ MySQL  localhost:3306 ssl  SQL > \disconnect
+ MySQL  SQL > \connect --mc usario_rol@localhost
+Creating a Classic session to 'usario_rol@localhost'
+Please provide the password for 'usario_rol@localhost':
+Save password for 'usario_rol@localhost'? [Y]es/[N]o/Ne[v]er (default No): n
+Fetching global names for auto-completion... Press ^C to stop.
+Error during auto-completion cache update: Access denied; you need (at least one of) the PROCESS privilege(s) for this operation
+Your MySQL connection id is 36
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| performance_schema |
+| tbd_exa1           |
++--------------------+
+3 rows in set (0.0029 sec)
+ MySQL  localhost:3306 ssl  SQL > show tables;
+ERROR: 1046 (3D000): No database selected
+ MySQL  localhost:3306 ssl  SQL > use tbd_exa1;
+Default schema set to `tbd_exa1`.
+Fetching global names, object names from `tbd_exa1` for auto-completion... Press ^C to stop.
+Error during auto-completion cache update: Access denied; you need (at least one of) the PROCESS privilege(s) for this operation
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > show tables;
++--------------------+
+| Tables_in_tbd_exa1 |
++--------------------+
+| profesor           |
++--------------------+
+1 row in set (0.0046 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > \disconnect
+ MySQL  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 37
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > use tallerbd2;
+Default schema set to `tallerbd2`.
+Fetching global names, object names from `tallerbd2` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > desc venta;
++-------------+------+------+-----+---------+----------------+
+| Field       | Type | Null | Key | Default | Extra          |
++-------------+------+------+-----+---------+----------------+
+| id_venta    | int  | NO   | PRI | NULL    | auto_increment |
+| id_cliente  | int  | NO   | MUL | NULL    |                |
+| fecha_venta | date | YES  |     | NULL    |                |
++-------------+------+------+-----+---------+----------------+
+3 rows in set (0.0113 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > select *from venta;
++----------+------------+-------------+
+| id_venta | id_cliente | fecha_venta |
++----------+------------+-------------+
+|        1 |          1 | 2050-06-20  |
+|        3 |          1 | 2050-06-20  |
+|        4 |          3 | 2026-10-10  |
++----------+------------+-------------+
+3 rows in set (0.0230 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > select*from cliente;
++------------+---------+-----------+------------+
+| id_cliente | nombre  | apellidos | fecha_nac  |
++------------+---------+-----------+------------+
+|          1 | pesfces | csdcvf    | 2005-02-05 |
+|          3 | Angie   | Arellanes | 2006-01-20 |
+|          5 | Paul    | Morales   | 2006-04-26 |
++------------+---------+-----------+------------+
+3 rows in set (0.0104 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > select*from producto;
++-------------+----------+--------+--------+
+| id_producto | nombre   | precio | unidad |
++-------------+----------+--------+--------+
+|           1 | Playera  |   5000 | Pieza  |
+|           2 | pantalon |   2000 | Pieza  |
+|           3 | short    |   3000 | Pieza  |
++-------------+----------+--------+--------+
+3 rows in set (0.0100 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > select*from venta_detalle;
+Empty set (0.0056 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > insert into venta(id_cliente, fecha_venta) value(5,"2026-11-05");
+Query OK, 1 row affected (0.0152 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > select *from venta;
++----------+------------+-------------+
+| id_venta | id_cliente | fecha_venta |
++----------+------------+-------------+
+|        1 |          1 | 2050-06-20  |
+|        3 |          1 | 2050-06-20  |
+|        4 |          3 | 2026-10-10  |
+|        5 |          5 | 2026-11-05  |
++----------+------------+-------------+
+4 rows in set (0.0018 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > start transaction;
+Query OK, 0 rows affected (0.0010 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  ★  SQL > insert into venta(id_cliente, fecha_venta) value(5,"2026-11-05");
+Query OK, 1 row affected (0.0034 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  ★  SQL > insert into venta_detalle(id_venta,id_producto,cantidad) value(2,1,5);
+ERROR: 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`tallerbd2`.`venta_detalle`, CONSTRAINT `venta_detalle_ibfk_1` FOREIGN KEY (`id_venta`) REFERENCES `venta` (`id_venta`) ON DELETE CASCADE ON UPDATE CASCADE)
+ MySQL  localhost:3306 ssl  tallerbd2  ★  SQL > rollback;
+Query OK, 0 rows affected (0.0054 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > select *from venta;
++----------+------------+-------------+
+| id_venta | id_cliente | fecha_venta |
++----------+------------+-------------+
+|        1 |          1 | 2050-06-20  |
+|        3 |          1 | 2050-06-20  |
+|        4 |          3 | 2026-10-10  |
+|        5 |          5 | 2026-11-05  |
++----------+------------+-------------+
+4 rows in set (0.0016 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > start transaction;
+Query OK, 0 rows affected (0.0010 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  ★  SQL > select*from cliente;
++------------+---------+-----------+------------+
+| id_cliente | nombre  | apellidos | fecha_nac  |
++------------+---------+-----------+------------+
+|          1 | pesfces | csdcvf    | 2005-02-05 |
+|          3 | Angie   | Arellanes | 2006-01-20 |
+|          5 | Paul    | Morales   | 2006-04-26 |
++------------+---------+-----------+------------+
+3 rows in set (0.0013 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  ★  SQL > insert into cliente(nombre, apellidos, fecha_nac) value ("Melissa","Granados", "2006-08-26");
+Query OK, 1 row affected (0.0023 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  ★  SQL > select*from cliente;
++------------+---------+-----------+------------+
+| id_cliente | nombre  | apellidos | fecha_nac  |
++------------+---------+-----------+------------+
+|          1 | pesfces | csdcvf    | 2005-02-05 |
+|          3 | Angie   | Arellanes | 2006-01-20 |
+|          5 | Paul    | Morales   | 2006-04-26 |
+|          6 | Melissa | Granados  | 2006-08-26 |
++------------+---------+-----------+------------+
+4 rows in set (0.0011 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  ★  SQL > commit;
+Query OK, 0 rows affected (0.0061 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > star transaction;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'star transaction' at line 1
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > insert into cliente(nombre, apellidos, fecha_nac) value ("Melissa","Granados", "2006-08-26");
+Query OK, 1 row affected (0.0064 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > select*from cliente;
++------------+---------+-----------+------------+
+| id_cliente | nombre  | apellidos | fecha_nac  |
++------------+---------+-----------+------------+
+|          1 | pesfces | csdcvf    | 2005-02-05 |
+|          3 | Angie   | Arellanes | 2006-01-20 |
+|          5 | Paul    | Morales   | 2006-04-26 |
+|          6 | Melissa | Granados  | 2006-08-26 |
+|          7 | Melissa | Granados  | 2006-08-26 |
++------------+---------+-----------+------------+
+5 rows in set (0.0021 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > rollback;
+Query OK, 0 rows affected (0.0007 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > delete cliente where id7;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'where id7' at line 1
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > delete cliente where id=7;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'where id=7' at line 1
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > delete cliente where id_cliente=7;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'where id_cliente=7' at line 1
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > delete from cliente where id_cliente=7;
+Query OK, 1 row affected (0.0077 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > select*from cliente;
++------------+---------+-----------+------------+
+| id_cliente | nombre  | apellidos | fecha_nac  |
++------------+---------+-----------+------------+
+|          1 | pesfces | csdcvf    | 2005-02-05 |
+|          3 | Angie   | Arellanes | 2006-01-20 |
+|          5 | Paul    | Morales   | 2006-04-26 |
+|          6 | Melissa | Granados  | 2006-08-26 |
++------------+---------+-----------+------------+
+4 rows in set (0.0013 sec)
+ MySQL  localhost:3306 ssl  tallerbd2  SQL > \disconnect
+ MySQL  SQL >

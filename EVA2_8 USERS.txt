@@ -1,0 +1,372 @@
+EVA2_8 USERS
+Angie Arellanes
+MySQL Shell 26.7.1
+
+Copyright (c) 2016, 2026, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 12
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| tallerbd2          |
+| tbd_exa1           |
+| unidad1            |
+| world              |
++--------------------+
+9 rows in set (0.0010 sec)
+ MySQL  localhost:3306 ssl  SQL > USE MYSQL;
+Default schema set to `MYSQL`.
+Fetching global names, object names from `mysql` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  mysql  SQL > SHOW TABLES;
++------------------------------------------------------+
+| Tables_in_mysql                                      |
++------------------------------------------------------+
+| columns_priv                                         |
+| component                                            |
+| db                                                   |
+| default_roles                                        |
+| engine_cost                                          |
+| func                                                 |
+| general_log                                          |
+| global_grants                                        |
+| gtid_executed                                        |
+| help_category                                        |
+| help_keyword                                         |
+| help_relation                                        |
+| help_topic                                           |
+| innodb_index_stats                                   |
+| innodb_table_stats                                   |
+| ndb_binlog_index                                     |
+| password_history                                     |
+| plugin                                               |
+| procs_priv                                           |
+| proxies_priv                                         |
+| replication_asynchronous_connection_failover         |
+| replication_asynchronous_connection_failover_managed |
+| replication_group_configuration_version              |
+| replication_group_member_actions                     |
+| role_edges                                           |
+| server_cost                                          |
+| servers                                              |
+| slave_master_info                                    |
+| slave_relay_log_info                                 |
+| slave_worker_info                                    |
+| slow_log                                             |
+| tables_priv                                          |
+| time_zone                                            |
+| time_zone_leap_second                                |
+| time_zone_name                                       |
+| time_zone_transition                                 |
+| time_zone_transition_type                            |
+| user                                                 |
++------------------------------------------------------+
+38 rows in set (0.0013 sec)
+ MySQL  localhost:3306 ssl  mysql  SQL > SELECT HOST, USER FROM USER;
++-----------+------------------+
+| HOST      | USER             |
++-----------+------------------+
+| localhost | mysql.infoschema |
+| localhost | mysql.session    |
+| localhost | mysql.sys        |
+| localhost | root             |
++-----------+------------------+
+4 rows in set (0.0005 sec)
+ MySQL  localhost:3306 ssl  mysql  SQL > CREATE USER "PRUEBA5"@"LOCALHOST" IDENTIFIED BY "1234";
+
+Query OK, 0 rows affected (0.0856 sec)
+ MySQL  localhost:3306 ssl  mysql  SQL > SELECT HOST, USER FROM USER;
++-----------+------------------+
+| HOST      | USER             |
++-----------+------------------+
+| localhost | PRUEBA5          |
+| localhost | mysql.infoschema |
+| localhost | mysql.session    |
+| localhost | mysql.sys        |
+| localhost | root             |
++-----------+------------------+
+5 rows in set (0.0006 sec)
+ MySQL  localhost:3306 ssl  mysql  SQL > \DISCONNECT
+Unknown command: '\DISCONNECT'
+ MySQL  localhost:3306 ssl  mysql  SQL > \connect --mc PRUEBA5@localhost
+Creating a Classic session to 'PRUEBA5@localhost'
+Please provide the password for 'PRUEBA5@localhost': ********
+MySQL Error 1045 (28000): Access denied for user 'PRUEBA5'@'localhost' (using password: YES)
+ MySQL  localhost:3306 ssl  mysql  SQL > 1234
+                                      -> \connect --mc PRUEBA5@localhost
+                                      -> 12345678
+                                      -> \DISCONNECT
+                                      -> ;
+ERROR: Unknown command '\c'
+ERROR: Unknown command '\D'
+                                      -> \connect --mc PRUEBA5@localhost
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '1234
+onnect --mc PRUEBA5@localhost
+12345678
+ISCONNECT' at line 1
+Creating a Classic session to 'PRUEBA5@localhost'
+Please provide the password for 'PRUEBA5@localhost': ********
+MySQL Error 1045 (28000): Access denied for user 'PRUEBA5'@'localhost' (using password: YES)
+ MySQL  localhost:3306 ssl  mysql  SQL > \connect --mc PRUEBA5@localhost
+Creating a Classic session to 'PRUEBA5@localhost'
+Please provide the password for 'PRUEBA5@localhost': ***
+MySQL Error 1045 (28000): Access denied for user 'PRUEBA5'@'localhost' (using password: YES)
+ MySQL  localhost:3306 ssl  mysql  SQL > \connect --mc PRUEBA5@localhost
+Creating a Classic session to 'PRUEBA5@localhost'
+Please provide the password for 'PRUEBA5@localhost': ****
+Save password for 'PRUEBA5@localhost'? [Y]es/[N]o/Ne[v]er (default No): N
+Fetching global names for auto-completion... Press ^C to stop.
+Error during auto-completion cache update: Access denied; you need (at least one of) the PROCESS privilege(s) for this operation
+Closing old connection...
+Your MySQL connection id is 21
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| performance_schema |
++--------------------+
+2 rows in set (0.0008 sec)
+ MySQL  localhost:3306 ssl  SQL > CREATE DATABASE MIBASEDEDATOS;
+ERROR: 1044 (42000): Access denied for user 'PRUEBA5'@'localhost' to database 'mibasededatos'
+ MySQL  localhost:3306 ssl  SQL > \DISCONNECT
+Unknown command: '\DISCONNECT'
+ MySQL  localhost:3306 ssl  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Closing old connection...
+Your MySQL connection id is 22
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > \DISCONNECT
+Unknown command: '\DISCONNECT'
+ MySQL  localhost:3306 ssl  SQL >
+ MySQL  localhost:3306 ssl  SQL > \DISCONNECT
+Unknown command: '\DISCONNECT'
+ MySQL  localhost:3306 ssl  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Closing old connection...
+Your MySQL connection id is 23
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > SHOW DATABASE;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'DATABASE' at line 1
+ MySQL  localhost:3306 ssl  SQL > SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| tallerbd2          |
+| tbd_exa1           |
+| unidad1            |
+| world              |
++--------------------+
+9 rows in set (0.0007 sec)
+ MySQL  localhost:3306 ssl  SQL > GRANT ALL ON UNIDAD1.* TO "PRUEBA5@LOCALHOST";
+ERROR: 1410 (42000): You are not allowed to create a user with GRANT
+ MySQL  localhost:3306 ssl  SQL > GRANT ALL ON UNIDAD1.* TO "PRUEBA5@LOCALHOST";
+ERROR: 1410 (42000): You are not allowed to create a user with GRANT
+ MySQL  localhost:3306 ssl  SQL >
+ MySQL  localhost:3306 ssl  SQL > GRANT ALL ON UNIDAD1.* TO "PRUEBA5@LOCALHOST";
+ERROR: 1410 (42000): You are not allowed to create a user with GRANT
+ MySQL  localhost:3306 ssl  SQL > GRANT ALL ON UNIDAD1.* TO "PRUEBA5"@"LOCALHOST";
+Query OK, 0 rows affected (0.0113 sec)
+ MySQL  localhost:3306 ssl  SQL > \DISCONNECT;
+Unknown command: '\DISCONNECT;'
+ MySQL  localhost:3306 ssl  SQL > \connect --mc PRUEBA5@localhost
+Creating a Classic session to 'PRUEBA5@localhost'
+Please provide the password for 'PRUEBA5@localhost': ****
+Save password for 'PRUEBA5@localhost'? [Y]es/[N]o/Ne[v]er (default No): N
+Fetching global names for auto-completion... Press ^C to stop.
+Error during auto-completion cache update: Access denied; you need (at least one of) the PROCESS privilege(s) for this operation
+Closing old connection...
+Your MySQL connection id is 24
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| performance_schema |
+| unidad1            |
++--------------------+
+3 rows in set (0.0008 sec)
+ MySQL  localhost:3306 ssl  SQL > CREATE DATABASE XXX;
+ERROR: 1044 (42000): Access denied for user 'PRUEBA5'@'localhost' to database 'xxx'
+ MySQL  localhost:3306 ssl  SQL > SHOW TABLES;
+ERROR: 1046 (3D000): No database selected
+ MySQL  localhost:3306 ssl  SQL > USE UNIDAD1;
+Default schema set to `UNIDAD1`.
+Fetching global names, object names from `unidad1` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  unidad1  SQL > SHOW TABLES;
++-------------------+
+| Tables_in_unidad1 |
++-------------------+
+| bd                |
+| empleado          |
+| playera           |
+| vehiculo2         |
++-------------------+
+4 rows in set (0.0024 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > \DISCONNECT;
+Unknown command: '\DISCONNECT;'
+ MySQL  localhost:3306 ssl  unidad1  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Closing old connection...
+Your MySQL connection id is 25
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > CREATE USER "ANGILIN"@"LOCALHOST" IDENTIFY BY "1234";
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'IDENTIFY BY "1234"' at line 1
+ MySQL  localhost:3306 ssl  SQL > GRANT ALL ON UNIDAD1.BD TO "ANGILIN"@"LOCALHOST";
+ERROR: 1410 (42000): You are not allowed to create a user with GRANT
+ MySQL  localhost:3306 ssl  SQL > GRANT ALL ON UNIDAD1.BD TO "ANGILIN"@"LOCALHOST";
+ERROR: 1410 (42000): You are not allowed to create a user with GRANT
+ MySQL  localhost:3306 ssl  SQL > GRANT ALL ON UNIDAD1. BD TO "ANGILIN"@"LOCALHOST";
+ERROR: 1410 (42000): You are not allowed to create a user with GRANT
+ MySQL  localhost:3306 ssl  SQL > GRANT ALL ON UNIDAD1.PLAYERA TO "ANGILIN"@"LOCALHOST";
+ERROR: 1410 (42000): You are not allowed to create a user with GRANT
+ MySQL  localhost:3306 ssl  SQL > GRANT ALL ON UNIDAD1.PLAYERA TO "ANGILIN"@"LOCALHOST";
+ERROR: 1410 (42000): You are not allowed to create a user with GRANT
+ MySQL  localhost:3306 ssl  SQL > CREATE USER "ANGILIN"@"LOCALHOST" IDENTIFY BY "1234";
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'IDENTIFY BY "1234"' at line 1
+ MySQL  localhost:3306 ssl  SQL > CREATE USER "ANGILIN"@"LOCALHOST" IDENTIFIED BY "1234";
+Query OK, 0 rows affected (0.0136 sec)
+ MySQL  localhost:3306 ssl  SQL > GRANT ALL ON UNIDAD1.PLAYERA TO "ANGILIN"@"LOCALHOST";
+Query OK, 0 rows affected (0.0111 sec)
+ MySQL  localhost:3306 ssl  SQL > CREATE USER "JONAB"@"LOCALHOST";
+Query OK, 0 rows affected (0.0135 sec)
+ MySQL  localhost:3306 ssl  SQL > GRANT SELECT(FIRST_NAME) ON UNIDAD1.PLAYERA TO "JONAB"@"LOCALHOST";
+ERROR: 1054 (42S22): Unknown column 'FIRST_NAME' in 'PLAYERA'
+ MySQL  localhost:3306 ssl  SQL > GRANT SELECT(FIRST_NAME) ON UNIDAD1.EMPLEADO TO "JONAB"@"LOCALHOST";
+ERROR: 1054 (42S22): Unknown column 'FIRST_NAME' in 'EMPLEADO'
+ MySQL  localhost:3306 ssl  SQL > GRANT SELECT(NAME) ON UNIDAD1.EMPLEADO TO "JONAB"@"LOCALHOST";
+
+ERROR: 1054 (42S22): Unknown column 'NAME' in 'EMPLEADO'
+ MySQL  localhost:3306 ssl  SQL > DESC EMPLEADO;
+ERROR: 1046 (3D000): No database selected
+ MySQL  localhost:3306 ssl  SQL > USE UNIDAD1;
+Default schema set to `UNIDAD1`.
+Fetching global names, object names from `unidad1` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  unidad1  SQL > DESC EMPLEADO;
++-------------+---------------+------+-----+---------+----------------+
+| Field       | Type          | Null | Key | Default | Extra          |
++-------------+---------------+------+-----+---------+----------------+
+| id_empleado | int           | NO   | PRI | NULL    | auto_increment |
+| nombre      | varchar(50)   | NO   |     | NULL    |                |
+| apellidos   | varchar(50)   | NO   |     | NULL    |                |
+| salario     | decimal(10,2) | YES  |     | NULL    |                |
++-------------+---------------+------+-----+---------+----------------+
+4 rows in set (0.0010 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > GRANT SELECT(NOMBRE) ON UNIDAD1.EMPLEADO TO "JONAB"@"LOCALHOST";
+Query OK, 0 rows affected (0.0118 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > \DISCONNECT;
+Unknown command: '\DISCONNECT;'
+ MySQL  localhost:3306 ssl  unidad1  SQL > \connect --mc JONAB@localhost
+Creating a Classic session to 'JONAB@localhost'
+Please provide the password for 'JONAB@localhost':
+Save password for 'JONAB@localhost'? [Y]es/[N]o/Ne[v]er (default No): N
+Fetching global names for auto-completion... Press ^C to stop.
+Error during auto-completion cache update: Access denied; you need (at least one of) the PROCESS privilege(s) for this operation
+Closing old connection...
+Your MySQL connection id is 26
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > SHOW TABLES;
+ERROR: 1046 (3D000): No database selected
+ MySQL  localhost:3306 ssl  SQL > SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| performance_schema |
+| unidad1            |
++--------------------+
+3 rows in set (0.0007 sec)
+ MySQL  localhost:3306 ssl  SQL > USE UNIDAD1;
+Default schema set to `UNIDAD1`.
+Fetching global names, object names from `unidad1` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  unidad1  SQL > SHOW TABLES;
++-------------------+
+| Tables_in_unidad1 |
++-------------------+
+| empleado          |
++-------------------+
+1 row in set (0.0010 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > SELECT*FROM EMPLEADO;
+ERROR: 1143 (42000): SELECT command denied to user 'JONAB'@'localhost' for column 'id_empleado' in table 'empleado'
+ MySQL  localhost:3306 ssl  unidad1  SQL > SELECT NOMBRE FROM EMPLEADO;
++--------+
+| NOMBRE |
++--------+
+| juan   |
++--------+
+1 row in set (0.0029 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > \DISCONNECT;
+Unknown command: '\DISCONNECT;'
+ MySQL  localhost:3306 ssl  unidad1  SQL > \DISCONNECT
+Unknown command: '\DISCONNECT'
+ MySQL  localhost:3306 ssl  unidad1  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Closing old connection...
+Your MySQL connection id is 27
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > USE USER;
+MySQL Error 1049: Unknown database 'user'
+ MySQL  localhost:3306 ssl  SQL > SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| tallerbd2          |
+| tbd_exa1           |
+| unidad1            |
+| world              |
++--------------------+
+9 rows in set (0.0008 sec)
+ MySQL  localhost:3306 ssl  SQL > USE MYSQL;
+Default schema set to `MYSQL`.
+Fetching global names, object names from `mysql` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  mysql  SQL > \DISCONNECT
+Unknown command: '\DISCONNECT'
+ MySQL  localhost:3306 ssl  mysql  SQL > \connect --mc JONAB@localhost
+Creating a Classic session to 'JONAB@localhost'
+Please provide the password for 'JONAB@localhost':
+Save password for 'JONAB@localhost'? [Y]es/[N]o/Ne[v]er (default No): N
+Fetching global names for auto-completion... Press ^C to stop.
+Error during auto-completion cache update: Access denied; you need (at least one of) the PROCESS privilege(s) for this operation
+Closing old connection...
+Your MySQL connection id is 30
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > \DROP USER "JONAB"@"LOCALHOST";
+Unknown command: '\DROP USER "JONAB"@"LOCALHOST";'
+ MySQL  localhost:3306 ssl  SQL >
