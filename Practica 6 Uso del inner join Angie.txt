@@ -1,0 +1,897 @@
+Practica 6 Uso del inner join Angie Arellanes
+
+MySQL Shell 26.7.1
+
+Copyright (c) 2016, 2026, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  SQL > \connect -mc root@localhost
+\connect -mc root@localhost: unknown option -m
+\connect [--mx|--mysqlx|--mc|--mysql] [--ssh <sshuri>] <URI>
+ MySQL  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 8
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| tallerbd2          |
+| tbd_exa1           |
+| unidad1            |
+| world              |
++--------------------+
+9 rows in set (0.0053 sec)
+ MySQL  localhost:3306 ssl  SQL > use sakila;
+Default schema set to `sakila`.
+Fetching global names, object names from `sakila` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  sakila  SQL > show tables;
++----------------------------+
+| Tables_in_sakila           |
++----------------------------+
+| actor                      |
+| actor_info                 |
+| address                    |
+| category                   |
+| city                       |
+| country                    |
+| customer                   |
+| customer_list              |
+| film                       |
+| film_actor                 |
+| film_category              |
+| film_list                  |
+| film_text                  |
+| inventory                  |
+| language                   |
+| nicer_but_slower_film_list |
+| payment                    |
+| rental                     |
+| sales_by_film_category     |
+| sales_by_store             |
+| staff                      |
+| staff_list                 |
+| store                      |
++----------------------------+
+23 rows in set (0.0032 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > desc category;
++-------------+------------------+------+-----+-------------------+-----------------------------------------------+
+| Field       | Type             | Null | Key | Default           | Extra                                         |
++-------------+------------------+------+-----+-------------------+-----------------------------------------------+
+| category_id | tinyint unsigned | NO   | PRI | NULL              | auto_increment                                |
+| name        | varchar(25)      | NO   |     | NULL              |                                               |
+| last_update | timestamp        | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++-------------+------------------+------+-----+-------------------+-----------------------------------------------+
+3 rows in set (0.0032 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > desc film;
++----------------------+---------------------------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+| Field                | Type                                                                | Null | Key | Default           | Extra                                         |
++----------------------+---------------------------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+| film_id              | smallint unsigned                                                   | NO   | PRI | NULL              | auto_increment                                |
+| title                | varchar(128)                                                        | NO   | MUL | NULL              |                                               |
+| description          | text                                                                | YES  |     | NULL              |                                               |
+| release_year         | year                                                                | YES  |     | NULL              |                                               |
+| language_id          | tinyint unsigned                                                    | NO   | MUL | NULL              |                                               |
+| original_language_id | tinyint unsigned                                                    | YES  | MUL | NULL              |                                               |
+| rental_duration      | tinyint unsigned                                                    | NO   |     | 3                 |                                               |
+| rental_rate          | decimal(4,2)                                                        | NO   |     | 4.99              |                                               |
+| length               | smallint unsigned                                                   | YES  |     | NULL              |                                               |
+| replacement_cost     | decimal(5,2)                                                        | NO   |     | 19.99             |                                               |
+| rating               | enum('G','PG','PG-13','R','NC-17')                                  | YES  |     | G                 |                                               |
+| special_features     | set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes') | YES  |     | NULL              |                                               |
+| last_update          | timestamp                                                           | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++----------------------+---------------------------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+13 rows in set (0.0043 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > select a.title, c.name film a inner join film_category b on a.film_id=b.film_id inner join category c on c.category_id limit 100;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'a inner join film_category b on a.film_id=b.film_id inner join category c on c.c' at line 1
+ MySQL  localhost:3306 ssl  sakila  SQL > select a.title, from c.name film a inner join film_category b on a.film_id=b.film_id inner join category c on c.category_id limit 100;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from c.name film a inner join film_category b on a.film_id=b.film_id inner join ' at line 1
+ MySQL  localhost:3306 ssl  sakila  SQL > select a.title, c.name from film a inner join film_category b on a.film_id=b.film_id inner join category c on c.category_id limit 100;
++---------------------+-------------+
+| title               | name        |
++---------------------+-------------+
+| AMADEUS HOLY        | Travel      |
+| AMADEUS HOLY        | Sports      |
+| AMADEUS HOLY        | Sci-Fi      |
+| AMADEUS HOLY        | New         |
+| AMADEUS HOLY        | Music       |
+| AMADEUS HOLY        | Horror      |
+| AMADEUS HOLY        | Games       |
+| AMADEUS HOLY        | Foreign     |
+| AMADEUS HOLY        | Family      |
+| AMADEUS HOLY        | Drama       |
+| AMADEUS HOLY        | Documentary |
+| AMADEUS HOLY        | Comedy      |
+| AMADEUS HOLY        | Classics    |
+| AMADEUS HOLY        | Children    |
+| AMADEUS HOLY        | Animation   |
+| AMADEUS HOLY        | Action      |
+| AMERICAN CIRCUS     | Travel      |
+| AMERICAN CIRCUS     | Sports      |
+| AMERICAN CIRCUS     | Sci-Fi      |
+| AMERICAN CIRCUS     | New         |
+| AMERICAN CIRCUS     | Music       |
+| AMERICAN CIRCUS     | Horror      |
+| AMERICAN CIRCUS     | Games       |
+| AMERICAN CIRCUS     | Foreign     |
+| AMERICAN CIRCUS     | Family      |
+| AMERICAN CIRCUS     | Drama       |
+| AMERICAN CIRCUS     | Documentary |
+| AMERICAN CIRCUS     | Comedy      |
+| AMERICAN CIRCUS     | Classics    |
+| AMERICAN CIRCUS     | Children    |
+| AMERICAN CIRCUS     | Animation   |
+| AMERICAN CIRCUS     | Action      |
+| ANTITRUST TOMATOES  | Travel      |
+| ANTITRUST TOMATOES  | Sports      |
+| ANTITRUST TOMATOES  | Sci-Fi      |
+| ANTITRUST TOMATOES  | New         |
+| ANTITRUST TOMATOES  | Music       |
+| ANTITRUST TOMATOES  | Horror      |
+| ANTITRUST TOMATOES  | Games       |
+| ANTITRUST TOMATOES  | Foreign     |
+| ANTITRUST TOMATOES  | Family      |
+| ANTITRUST TOMATOES  | Drama       |
+| ANTITRUST TOMATOES  | Documentary |
+| ANTITRUST TOMATOES  | Comedy      |
+| ANTITRUST TOMATOES  | Classics    |
+| ANTITRUST TOMATOES  | Children    |
+| ANTITRUST TOMATOES  | Animation   |
+| ANTITRUST TOMATOES  | Action      |
+| ARK RIDGEMONT       | Travel      |
+| ARK RIDGEMONT       | Sports      |
+| ARK RIDGEMONT       | Sci-Fi      |
+| ARK RIDGEMONT       | New         |
+| ARK RIDGEMONT       | Music       |
+| ARK RIDGEMONT       | Horror      |
+| ARK RIDGEMONT       | Games       |
+| ARK RIDGEMONT       | Foreign     |
+| ARK RIDGEMONT       | Family      |
+| ARK RIDGEMONT       | Drama       |
+| ARK RIDGEMONT       | Documentary |
+| ARK RIDGEMONT       | Comedy      |
+| ARK RIDGEMONT       | Classics    |
+| ARK RIDGEMONT       | Children    |
+| ARK RIDGEMONT       | Animation   |
+| ARK RIDGEMONT       | Action      |
+| BAREFOOT MANCHURIAN | Travel      |
+| BAREFOOT MANCHURIAN | Sports      |
+| BAREFOOT MANCHURIAN | Sci-Fi      |
+| BAREFOOT MANCHURIAN | New         |
+| BAREFOOT MANCHURIAN | Music       |
+| BAREFOOT MANCHURIAN | Horror      |
+| BAREFOOT MANCHURIAN | Games       |
+| BAREFOOT MANCHURIAN | Foreign     |
+| BAREFOOT MANCHURIAN | Family      |
+| BAREFOOT MANCHURIAN | Drama       |
+| BAREFOOT MANCHURIAN | Documentary |
+| BAREFOOT MANCHURIAN | Comedy      |
+| BAREFOOT MANCHURIAN | Classics    |
+| BAREFOOT MANCHURIAN | Children    |
+| BAREFOOT MANCHURIAN | Animation   |
+| BAREFOOT MANCHURIAN | Action      |
+| BERETS AGENT        | Travel      |
+| BERETS AGENT        | Sports      |
+| BERETS AGENT        | Sci-Fi      |
+| BERETS AGENT        | New         |
+| BERETS AGENT        | Music       |
+| BERETS AGENT        | Horror      |
+| BERETS AGENT        | Games       |
+| BERETS AGENT        | Foreign     |
+| BERETS AGENT        | Family      |
+| BERETS AGENT        | Drama       |
+| BERETS AGENT        | Documentary |
+| BERETS AGENT        | Comedy      |
+| BERETS AGENT        | Classics    |
+| BERETS AGENT        | Children    |
+| BERETS AGENT        | Animation   |
+| BERETS AGENT        | Action      |
+| BRIDE INTRIGUE      | Travel      |
+| BRIDE INTRIGUE      | Sports      |
+| BRIDE INTRIGUE      | Sci-Fi      |
+| BRIDE INTRIGUE      | New         |
++---------------------+-------------+
+100 rows in set (0.0446 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > desc film;
++----------------------+---------------------------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+| Field                | Type                                                                | Null | Key | Default           | Extra                                         |
++----------------------+---------------------------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+| film_id              | smallint unsigned                                                   | NO   | PRI | NULL              | auto_increment                                |
+| title                | varchar(128)                                                        | NO   | MUL | NULL              |                                               |
+| description          | text                                                                | YES  |     | NULL              |                                               |
+| release_year         | year                                                                | YES  |     | NULL              |                                               |
+| language_id          | tinyint unsigned                                                    | NO   | MUL | NULL              |                                               |
+| original_language_id | tinyint unsigned                                                    | YES  | MUL | NULL              |                                               |
+| rental_duration      | tinyint unsigned                                                    | NO   |     | 3                 |                                               |
+| rental_rate          | decimal(4,2)                                                        | NO   |     | 4.99              |                                               |
+| length               | smallint unsigned                                                   | YES  |     | NULL              |                                               |
+| replacement_cost     | decimal(5,2)                                                        | NO   |     | 19.99             |                                               |
+| rating               | enum('G','PG','PG-13','R','NC-17')                                  | YES  |     | G                 |                                               |
+| special_features     | set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes') | YES  |     | NULL              |                                               |
+| last_update          | timestamp                                                           | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++----------------------+---------------------------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+13 rows in set (0.0071 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > desc actor;
++-------------+-------------------+------+-----+-------------------+-----------------------------------------------+
+| Field       | Type              | Null | Key | Default           | Extra                                         |
++-------------+-------------------+------+-----+-------------------+-----------------------------------------------+
+| actor_id    | smallint unsigned | NO   | PRI | NULL              | auto_increment                                |
+| first_name  | varchar(45)       | NO   |     | NULL              |                                               |
+| last_name   | varchar(45)       | NO   | MUL | NULL              |                                               |
+| last_update | timestamp         | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++-------------+-------------------+------+-----+-------------------+-----------------------------------------------+
+4 rows in set (0.0051 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > desc actor_info
+                                       -> ;
++------------+-------------------+------+-----+---------+-------+
+| Field      | Type              | Null | Key | Default | Extra |
++------------+-------------------+------+-----+---------+-------+
+| actor_id   | smallint unsigned | NO   |     | 0       |       |
+| first_name | varchar(45)       | NO   |     | NULL    |       |
+| last_name  | varchar(45)       | NO   |     | NULL    |       |
+| film_info  | text              | YES  |     | NULL    |       |
++------------+-------------------+------+-----+---------+-------+
+4 rows in set (0.0043 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > select*from actor limit 5;
++----------+------------+--------------+---------------------+
+| actor_id | first_name | last_name    | last_update         |
++----------+------------+--------------+---------------------+
+|        1 | PENELOPE   | GUINESS      | 2006-02-15 04:34:33 |
+|        2 | NICK       | WAHLBERG     | 2006-02-15 04:34:33 |
+|        3 | ED         | CHASE        | 2006-02-15 04:34:33 |
+|        4 | JENNIFER   | DAVIS        | 2006-02-15 04:34:33 |
+|        5 | JOHNNY     | LOLLOBRIGIDA | 2006-02-15 04:34:33 |
++----------+------------+--------------+---------------------+
+5 rows in set (0.0086 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > select*from actor_info limit 5;
++----------+------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| actor_id | first_name | last_name    | film_info                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
++----------+------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        1 | PENELOPE   | GUINESS      | Animation: ANACONDA CONFESSIONS; Children: LANGUAGE COWBOY; Classics: COLOR PHILADELPHIA, WESTWARD SEABISCUIT; Comedy: VERTIGO NORTHWEST; Documentary: ACADEMY DINOSAUR; Family: KING EVOLUTION, SPLASH GUMP; Foreign: MULHOLLAND BEAST; Games: BULWORTH COMMANDMENTS, HUMAN GRAFFITI; Horror: ELEPHANT TROJAN, LADY STAGE, RULES HUMAN; Music: WIZARD COLDBLOODED; New: ANGELS LIFE, OKLAHOMA JUMANJI; Sci-Fi: CHEAPER CLYDE; Sports: GLEAMING JAWBREAKER                                                                                                                                                             |
+|        2 | NICK       | WAHLBERG     | Action: BULL SHAWSHANK; Animation: FIGHT JAWBREAKER; Children: JERSEY SASSY; Classics: DRACULA CRYSTAL, GILBERT PELICAN; Comedy: MALLRATS UNITED, RUSHMORE MERMAID; Documentary: ADAPTATION HOLES; Drama: WARDROBE PHANTOM; Family: APACHE DIVINE, CHISUM BEHAVIOR, INDIAN LOVE, MAGUIRE APACHE; Foreign: BABY HALL, HAPPINESS UNITED; Games: ROOF CHAMPION; Music: LUCKY FLYING; New: DESTINY SATURDAY, FLASH WARS, JEKYLL FROGMEN, MASK PEACH; Sci-Fi: CHAINSAW UPTOWN, GOODFELLAS SALUTE; Travel: LIAISONS SWEET, SMILE EARRING                                                                                     |
+|        3 | ED         | CHASE        | Action: CADDYSHACK JEDI, FORREST SONS; Classics: FROST HEAD, JEEPERS WEDDING; Documentary: ARMY FLINTSTONES, FRENCH HOLIDAY, HALLOWEEN NUTS, HUNTER ALTER, WEDDING APOLLO, YOUNG LANGUAGE; Drama: LUCK OPUS, NECKLACE OUTBREAK, SPICE SORORITY; Foreign: COWBOY DOOM, WHALE BIKINI; Music: ALONE TRIP; New: EVE RESURRECTION, PLATOON INSTINCT; Sci-Fi: WEEKEND PERSONAL; Sports: ARTIST COLDBLOODED, IMAGE PRINCESS; Travel: BOONDOCK BALLROOM                                                                                                                                                                        |
+|        4 | JENNIFER   | DAVIS        | Action: BAREFOOT MANCHURIAN; Animation: ANACONDA CONFESSIONS, GHOSTBUSTERS ELF; Comedy: SUBMARINE BED; Documentary: BED HIGHBALL, NATIONAL STORY, RAIDERS ANTITRUST; Drama: BLADE POLISH, GREEDY ROOTS; Family: SPLASH GUMP; Horror: TREASURE COMMAND; Music: HANOVER GALAXY, REDS POCUS; New: ANGELS LIFE, JUMANJI BLADE, OKLAHOMA JUMANJI; Sci-Fi: RANDOM GO, SILVERADO GOLDFINGER, UNFORGIVEN ZOOLANDER; Sports: INSTINCT AIRPORT, POSEIDON FOREVER; Travel: BOONDOCK BALLROOM                                                                                                                                      |
+|        5 | JOHNNY     | LOLLOBRIGIDA | Action: AMADEUS HOLY, GRAIL FRANKENSTEIN, RINGS HEARTBREAKERS; Animation: SUNRISE LEAGUE; Children: HALL CASSIDY; Comedy: DADDY PITTSBURGH; Documentary: BONNIE HOLOCAUST, METAL ARMAGEDDON, PACIFIC AMISTAD, POCUS PULP; Drama: CHITTY LOCK, CONEHEADS SMOOCHY; Games: FIRE WOLVES; Horror: COMMANDMENTS EXPRESS, LOVE SUICIDES, PATTON INTERVIEW; Music: BANGER PINOCCHIO, HEAVENLY GUN; New: FRONTIER CABIN, RIDGEMONT SUBMARINE; Sci-Fi: DAISY MENAGERIE, GOODFELLAS SALUTE, SOLDIERS EVOLUTION; Sports: GROOVE FICTION, KRAMER CHOCOLATE, STAR OPERATION; Travel: ENOUGH RAGING, ESCAPE METROPOLIS, SMILE EARRING |
++----------+------------+--------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------m;       ---------------------------------------------------
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'm' at line 1------------------------------------
+ MySQL  localhost:3306 ssl  sakila  SQL > desc film_actor;
++-------------+-------------------+------+-----+-------------------+-----------------------------------------------+ost:3306 ssl  sakila  SQL > desc fil_
+| Field       | Type              | Null | Key | Default           | Extra                                         |
++-------------+-------------------+------+-----+-------------------+-----------------------------------------------+
+| actor_id    | smallint unsigned | NO   | PRI | NULL              |                                               |
+| film_id     | smallint unsigned | NO   | PRI | NULL              |                                               |
+| last_update | timestamp         | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++-------------+-------------------+------+-----+-------------------+-----------------------------------------------+
+3 rows in set (0.0042 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > desc film;
++----------------------+---------------------------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+| Field                | Type                                                                | Null | Key | Default           | Extra                                         |
++----------------------+---------------------------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+| film_id              | smallint unsigned                                                   | NO   | PRI | NULL              | auto_increment                                |
+| title                | varchar(128)                                                        | NO   | MUL | NULL              |                                               |
+| description          | text                                                                | YES  |     | NULL              |                                               |
+| release_year         | year                                                                | YES  |     | NULL              |                                               |
+| language_id          | tinyint unsigned                                                    | NO   | MUL | NULL              |                                               |
+| original_language_id | tinyint unsigned                                                    | YES  | MUL | NULL              |                                               |
+| rental_duration      | tinyint unsigned                                                    | NO   |     | 3                 |                                               |
+| rental_rate          | decimal(4,2)                                                        | NO   |     | 4.99              |                                               |
+| length               | smallint unsigned                                                   | YES  |     | NULL              |                                               |
+| replacement_cost     | decimal(5,2)                                                        | NO   |     | 19.99             |                                               |
+| rating               | enum('G','PG','PG-13','R','NC-17')                                  | YES  |     | G                 |                                               |
+| special_features     | set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes') | YES  |     | NULL              |                                               |
+| last_update          | timestamp                                                           | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++----------------------+---------------------------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+13 rows in set (0.0053 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > select a.title, b.first_name, b.last_name from film a inner join film_actor c on a.film_id=c.film_id inner join actor b on b.actor_id=c.actor_id limit 100;
++-----------------------+------------+--------------+
+| title                 | first_name | last_name    |
++-----------------------+------------+--------------+
+| ACADEMY DINOSAUR      | PENELOPE   | GUINESS      |
+| ANACONDA CONFESSIONS  | PENELOPE   | GUINESS      |
+| ANGELS LIFE           | PENELOPE   | GUINESS      |
+| BULWORTH COMMANDMENTS | PENELOPE   | GUINESS      |
+| CHEAPER CLYDE         | PENELOPE   | GUINESS      |
+| COLOR PHILADELPHIA    | PENELOPE   | GUINESS      |
+| ELEPHANT TROJAN       | PENELOPE   | GUINESS      |
+| GLEAMING JAWBREAKER   | PENELOPE   | GUINESS      |
+| HUMAN GRAFFITI        | PENELOPE   | GUINESS      |
+| KING EVOLUTION        | PENELOPE   | GUINESS      |
+| LADY STAGE            | PENELOPE   | GUINESS      |
+| LANGUAGE COWBOY       | PENELOPE   | GUINESS      |
+| MULHOLLAND BEAST      | PENELOPE   | GUINESS      |
+| OKLAHOMA JUMANJI      | PENELOPE   | GUINESS      |
+| RULES HUMAN           | PENELOPE   | GUINESS      |
+| SPLASH GUMP           | PENELOPE   | GUINESS      |
+| VERTIGO NORTHWEST     | PENELOPE   | GUINESS      |
+| WESTWARD SEABISCUIT   | PENELOPE   | GUINESS      |
+| WIZARD COLDBLOODED    | PENELOPE   | GUINESS      |
+| ADAPTATION HOLES      | NICK       | WAHLBERG     |
+| APACHE DIVINE         | NICK       | WAHLBERG     |
+| BABY HALL             | NICK       | WAHLBERG     |
+| BULL SHAWSHANK        | NICK       | WAHLBERG     |
+| CHAINSAW UPTOWN       | NICK       | WAHLBERG     |
+| CHISUM BEHAVIOR       | NICK       | WAHLBERG     |
+| DESTINY SATURDAY      | NICK       | WAHLBERG     |
+| DRACULA CRYSTAL       | NICK       | WAHLBERG     |
+| FIGHT JAWBREAKER      | NICK       | WAHLBERG     |
+| FLASH WARS            | NICK       | WAHLBERG     |
+| GILBERT PELICAN       | NICK       | WAHLBERG     |
+| GOODFELLAS SALUTE     | NICK       | WAHLBERG     |
+| HAPPINESS UNITED      | NICK       | WAHLBERG     |
+| INDIAN LOVE           | NICK       | WAHLBERG     |
+| JEKYLL FROGMEN        | NICK       | WAHLBERG     |
+| JERSEY SASSY          | NICK       | WAHLBERG     |
+| LIAISONS SWEET        | NICK       | WAHLBERG     |
+| LUCKY FLYING          | NICK       | WAHLBERG     |
+| MAGUIRE APACHE        | NICK       | WAHLBERG     |
+| MALLRATS UNITED       | NICK       | WAHLBERG     |
+| MASK PEACH            | NICK       | WAHLBERG     |
+| ROOF CHAMPION         | NICK       | WAHLBERG     |
+| RUSHMORE MERMAID      | NICK       | WAHLBERG     |
+| SMILE EARRING         | NICK       | WAHLBERG     |
+| WARDROBE PHANTOM      | NICK       | WAHLBERG     |
+| ALONE TRIP            | ED         | CHASE        |
+| ARMY FLINTSTONES      | ED         | CHASE        |
+| ARTIST COLDBLOODED    | ED         | CHASE        |
+| BOONDOCK BALLROOM     | ED         | CHASE        |
+| CADDYSHACK JEDI       | ED         | CHASE        |
+| COWBOY DOOM           | ED         | CHASE        |
+| EVE RESURRECTION      | ED         | CHASE        |
+| FORREST SONS          | ED         | CHASE        |
+| FRENCH HOLIDAY        | ED         | CHASE        |
+| FROST HEAD            | ED         | CHASE        |
+| HALLOWEEN NUTS        | ED         | CHASE        |
+| HUNTER ALTER          | ED         | CHASE        |
+| IMAGE PRINCESS        | ED         | CHASE        |
+| JEEPERS WEDDING       | ED         | CHASE        |
+| LUCK OPUS             | ED         | CHASE        |
+| NECKLACE OUTBREAK     | ED         | CHASE        |
+| PLATOON INSTINCT      | ED         | CHASE        |
+| SPICE SORORITY        | ED         | CHASE        |
+| WEDDING APOLLO        | ED         | CHASE        |
+| WEEKEND PERSONAL      | ED         | CHASE        |
+| WHALE BIKINI          | ED         | CHASE        |
+| YOUNG LANGUAGE        | ED         | CHASE        |
+| ANACONDA CONFESSIONS  | JENNIFER   | DAVIS        |
+| ANGELS LIFE           | JENNIFER   | DAVIS        |
+| BAREFOOT MANCHURIAN   | JENNIFER   | DAVIS        |
+| BED HIGHBALL          | JENNIFER   | DAVIS        |
+| BLADE POLISH          | JENNIFER   | DAVIS        |
+| BOONDOCK BALLROOM     | JENNIFER   | DAVIS        |
+| GHOSTBUSTERS ELF      | JENNIFER   | DAVIS        |
+| GREEDY ROOTS          | JENNIFER   | DAVIS        |
+| HANOVER GALAXY        | JENNIFER   | DAVIS        |
+| INSTINCT AIRPORT      | JENNIFER   | DAVIS        |
+| JUMANJI BLADE         | JENNIFER   | DAVIS        |
+| NATIONAL STORY        | JENNIFER   | DAVIS        |
+| OKLAHOMA JUMANJI      | JENNIFER   | DAVIS        |
+| POSEIDON FOREVER      | JENNIFER   | DAVIS        |
+| RAIDERS ANTITRUST     | JENNIFER   | DAVIS        |
+| RANDOM GO             | JENNIFER   | DAVIS        |
+| REDS POCUS            | JENNIFER   | DAVIS        |
+| SILVERADO GOLDFINGER  | JENNIFER   | DAVIS        |
+| SPLASH GUMP           | JENNIFER   | DAVIS        |
+| SUBMARINE BED         | JENNIFER   | DAVIS        |
+| TREASURE COMMAND      | JENNIFER   | DAVIS        |
+| UNFORGIVEN ZOOLANDER  | JENNIFER   | DAVIS        |
+| AMADEUS HOLY          | JOHNNY     | LOLLOBRIGIDA |
+| BANGER PINOCCHIO      | JOHNNY     | LOLLOBRIGIDA |
+| BONNIE HOLOCAUST      | JOHNNY     | LOLLOBRIGIDA |
+| CHITTY LOCK           | JOHNNY     | LOLLOBRIGIDA |
+| COMMANDMENTS EXPRESS  | JOHNNY     | LOLLOBRIGIDA |
+| CONEHEADS SMOOCHY     | JOHNNY     | LOLLOBRIGIDA |
+| DADDY PITTSBURGH      | JOHNNY     | LOLLOBRIGIDA |
+| DAISY MENAGERIE       | JOHNNY     | LOLLOBRIGIDA |
+| ENOUGH RAGING         | JOHNNY     | LOLLOBRIGIDA |
+| ESCAPE METROPOLIS     | JOHNNY     | LOLLOBRIGIDA |
+| FIRE WOLVES           | JOHNNY     | LOLLOBRIGIDA |
+| FRONTIER CABIN        | JOHNNY     | LOLLOBRIGIDA |
++-----------------------+------------+--------------+
+100 rows in set (0.0022 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > desc rental;
++--------------+--------------------+------+-----+-------------------+-----------------------------------------------+
+| Field        | Type               | Null | Key | Default           | Extra                                         |
++--------------+--------------------+------+-----+-------------------+-----------------------------------------------+
+| rental_id    | int                | NO   | PRI | NULL              | auto_increment                                |
+| rental_date  | datetime           | NO   | MUL | NULL              |                                               |
+| inventory_id | mediumint unsigned | NO   | MUL | NULL              |                                               |
+| customer_id  | smallint unsigned  | NO   | MUL | NULL              |                                               |
+| return_date  | datetime           | YES  |     | NULL              |                                               |
+| staff_id     | tinyint unsigned   | NO   | MUL | NULL              |                                               |
+| last_update  | timestamp          | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++--------------+--------------------+------+-----+-------------------+-----------------------------------------------+
+7 rows in set (0.0063 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > desc inventory;
++--------------+--------------------+------+-----+-------------------+-----------------------------------------------+
+| Field        | Type               | Null | Key | Default           | Extra                                         |
++--------------+--------------------+------+-----+-------------------+-----------------------------------------------+
+| inventory_id | mediumint unsigned | NO   | PRI | NULL              | auto_increment                                |
+| film_id      | smallint unsigned  | NO   | MUL | NULL              |                                               |
+| store_id     | tinyint unsigned   | NO   | MUL | NULL              |                                               |
+| last_update  | timestamp          | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++--------------+--------------------+------+-----+-------------------+-----------------------------------------------+
+4 rows in set (0.0048 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > desc film;
++----------------------+---------------------------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+| Field                | Type                                                                | Null | Key | Default           | Extra                                         |
++----------------------+---------------------------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+| film_id              | smallint unsigned                                                   | NO   | PRI | NULL              | auto_increment                                |
+| title                | varchar(128)                                                        | NO   | MUL | NULL              |                                               |
+| description          | text                                                                | YES  |     | NULL              |                                               |
+| release_year         | year                                                                | YES  |     | NULL              |                                               |
+| language_id          | tinyint unsigned                                                    | NO   | MUL | NULL              |                                               |
+| original_language_id | tinyint unsigned                                                    | YES  | MUL | NULL              |                                               |
+| rental_duration      | tinyint unsigned                                                    | NO   |     | 3                 |                                               |
+| rental_rate          | decimal(4,2)                                                        | NO   |     | 4.99              |                                               |
+| length               | smallint unsigned                                                   | YES  |     | NULL              |                                               |
+| replacement_cost     | decimal(5,2)                                                        | NO   |     | 19.99             |                                               |
+| rating               | enum('G','PG','PG-13','R','NC-17')                                  | YES  |     | G                 |                                               |
+| special_features     | set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes') | YES  |     | NULL              |                                               |
+| last_update          | timestamp                                                           | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++----------------------+---------------------------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+13 rows in set (0.0035 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > desc coustomer;
+ERROR: 1146 (42S02): Table 'sakila.coustomer' doesn't exist
+ MySQL  localhost:3306 ssl  sakila  SQL > desc customer;
++-------------+-------------------+------+-----+-------------------+-----------------------------------------------+
+| Field       | Type              | Null | Key | Default           | Extra                                         |
++-------------+-------------------+------+-----+-------------------+-----------------------------------------------+
+| customer_id | smallint unsigned | NO   | PRI | NULL              | auto_increment                                |
+| store_id    | tinyint unsigned  | NO   | MUL | NULL              |                                               |
+| first_name  | varchar(45)       | NO   |     | NULL              |                                               |
+| last_name   | varchar(45)       | NO   | MUL | NULL              |                                               |
+| email       | varchar(50)       | YES  |     | NULL              |                                               |
+| address_id  | smallint unsigned | NO   | MUL | NULL              |                                               |
+| active      | tinyint(1)        | NO   |     | 1                 |                                               |
+| create_date | datetime          | NO   |     | NULL              |                                               |
+| last_update | timestamp         | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++-------------+-------------------+------+-----+-------------------+-----------------------------------------------+
+9 rows in set (0.0052 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > select c.title, d.first_name, d.last_name from rental a inner join inventory b on a.inventory_id=b.inventory_id inner join film c on b.film_id=c.film_id inner join customer d on a.customer_id=d.customer_id limit 100;
++------------------+------------+-------------+
+| title            | first_name | last_name   |
++------------------+------------+-------------+
+| ACADEMY DINOSAUR | JOEL       | FRANCISCO   |
+| ACADEMY DINOSAUR | GABRIEL    | HARDER      |
+| ACADEMY DINOSAUR | DIANNE     | SHELTON     |
+| ACADEMY DINOSAUR | NORMAN     | CURRIER     |
+| ACADEMY DINOSAUR | BEATRICE   | ARNOLD      |
+| ACADEMY DINOSAUR | GERALDINE  | PERKINS     |
+| ACADEMY DINOSAUR | VIRGIL     | WOFFORD     |
+| ACADEMY DINOSAUR | WILLIE     | MARKHAM     |
+| ACADEMY DINOSAUR | DEBRA      | NELSON      |
+| ACADEMY DINOSAUR | DARREN     | WINDHAM     |
+| ACADEMY DINOSAUR | ROBERT     | BAUGHMAN    |
+| ACADEMY DINOSAUR | HENRY      | BILLINGSLEY |
+| ACADEMY DINOSAUR | SERGIO     | STANFIELD   |
+| ACADEMY DINOSAUR | FREDDIE    | DUGGAN      |
+| ACADEMY DINOSAUR | MARIE      | TURNER      |
+| ACADEMY DINOSAUR | MATTIE     | HOFFMAN     |
+| ACADEMY DINOSAUR | DWAYNE     | OLVERA      |
+| ACADEMY DINOSAUR | CARL       | ARTIS       |
+| ACADEMY DINOSAUR | NATHAN     | RUNYON      |
+| ACADEMY DINOSAUR | HECTOR     | POINDEXTER  |
+| ACADEMY DINOSAUR | TINA       | SIMMONS     |
+| ACADEMY DINOSAUR | SUSAN      | WILSON      |
+| ACADEMY DINOSAUR | REBECCA    | SCOTT       |
+| ACE GOLDFINGER   | PENNY      | NEAL        |
+| ACE GOLDFINGER   | BRANDON    | HUEY        |
+| ACE GOLDFINGER   | LUCILLE    | HOLMES      |
+| ACE GOLDFINGER   | KATHRYN    | COLEMAN     |
+| ACE GOLDFINGER   | AMBER      | DIXON       |
+| ACE GOLDFINGER   | STACY      | CUNNINGHAM  |
+| ACE GOLDFINGER   | JESSIE     | MILAM       |
+| ADAPTATION HOLES | PEARL      | GARZA       |
+| ADAPTATION HOLES | TRAVIS     | ESTEP       |
+| ADAPTATION HOLES | STELLA     | MORENO      |
+| ADAPTATION HOLES | CASSANDRA  | WALTERS     |
+| ADAPTATION HOLES | DEBORAH    | WALKER      |
+| ADAPTATION HOLES | ROBIN      | HAYES       |
+| ADAPTATION HOLES | OLGA       | JIMENEZ     |
+| ADAPTATION HOLES | MARY       | SMITH       |
+| ADAPTATION HOLES | ROSE       | HOWARD      |
+| ADAPTATION HOLES | JOANNE     | ROBERTSON   |
+| ADAPTATION HOLES | STEVEN     | CURLEY      |
+| ADAPTATION HOLES | MARION     | SNYDER      |
+| AFFAIR PREJUDICE | VIVIAN     | RUIZ        |
+| AFFAIR PREJUDICE | NINA       | SOTO        |
+| AFFAIR PREJUDICE | JORDAN     | ARCHULETA   |
+| AFFAIR PREJUDICE | DANIELLE   | DANIELS     |
+| AFFAIR PREJUDICE | SUE        | PETERS      |
+| AFFAIR PREJUDICE | MICHAEL    | SILVERMAN   |
+| AFFAIR PREJUDICE | JEFF       | EAST        |
+| AFFAIR PREJUDICE | MEGAN      | PALMER      |
+| AFFAIR PREJUDICE | ELEANOR    | HUNT        |
+| AFFAIR PREJUDICE | NATALIE    | MEYER       |
+| AFFAIR PREJUDICE | TOMMY      | COLLAZO     |
+| AFFAIR PREJUDICE | MINNIE     | ROMERO      |
+| AFFAIR PREJUDICE | CARMEN     | OWENS       |
+| AFFAIR PREJUDICE | DEANNA     | BYRD        |
+| AFFAIR PREJUDICE | KIMBERLY   | LEE         |
+| AFFAIR PREJUDICE | BEVERLY    | BROOKS      |
+| AFFAIR PREJUDICE | JIMMY      | SCHRADER    |
+| AFFAIR PREJUDICE | JANICE     | WARD        |
+| AFFAIR PREJUDICE | RUBEN      | GEARY       |
+| AFFAIR PREJUDICE | CARMEN     | OWENS       |
+| AFFAIR PREJUDICE | WALLACE    | SLONE       |
+| AFFAIR PREJUDICE | OSCAR      | AQUINO      |
+| AFFAIR PREJUDICE | JEROME     | KENYON      |
+| AFRICAN EGG      | CONNIE     | WALLACE     |
+| AFRICAN EGG      | RICARDO    | MEADOR      |
+| AFRICAN EGG      | BARRY      | LOVELACE    |
+| AFRICAN EGG      | CASEY      | MENA        |
+| AFRICAN EGG      | JOSHUA     | MARK        |
+| AFRICAN EGG      | CURTIS     | IRBY        |
+| AFRICAN EGG      | NORA       | HERRERA     |
+| AFRICAN EGG      | AMY        | LOPEZ       |
+| AFRICAN EGG      | ELAINE     | STEVENS     |
+| AFRICAN EGG      | GILBERT    | SLEDGE      |
+| AFRICAN EGG      | JOYCE      | EDWARDS     |
+| AFRICAN EGG      | SETH       | HANNON      |
+| AGENT TRUMAN     | CLARENCE   | GAMEZ       |
+| AGENT TRUMAN     | JANET      | PHILLIPS    |
+| AGENT TRUMAN     | LESLIE     | SEWARD      |
+| AGENT TRUMAN     | PERRY      | SWAFFORD    |
+| AGENT TRUMAN     | IDA        | ANDREWS     |
+| AGENT TRUMAN     | CATHERINE  | CAMPBELL    |
+| AGENT TRUMAN     | TERRY      | GRISSOM     |
+| AGENT TRUMAN     | BETTY      | WHITE       |
+| AGENT TRUMAN     | ALAN       | KAHN        |
+| AGENT TRUMAN     | ELIZABETH  | BROWN       |
+| AGENT TRUMAN     | TONYA      | CHAPMAN     |
+| AGENT TRUMAN     | TRACY      | COLE        |
+| AGENT TRUMAN     | DIANE      | COLLINS     |
+| AGENT TRUMAN     | CORY       | MEEHAN      |
+| AGENT TRUMAN     | MAURICE    | CRAWLEY     |
+| AGENT TRUMAN     | GINA       | WILLIAMSON  |
+| AGENT TRUMAN     | ANTHONY    | SCHWAB      |
+| AGENT TRUMAN     | CLINTON    | BUFORD      |
+| AGENT TRUMAN     | KRISTIN    | JOHNSTON    |
+| AGENT TRUMAN     | ROSEMARY   | SCHMIDT     |
+| AGENT TRUMAN     | MARTHA     | GONZALEZ    |
+| AIRPLANE SIERRA  | FRED       | WHEAT       |
+| AIRPLANE SIERRA  | DEAN       | SAUER       |
++------------------+------------+-------------+
+100 rows in set (0.0423 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > desc inventory;
++--------------+--------------------+------+-----+-------------------+-----------------------------------------------+
+| Field        | Type               | Null | Key | Default           | Extra                                         |
++--------------+--------------------+------+-----+-------------------+-----------------------------------------------+
+| inventory_id | mediumint unsigned | NO   | PRI | NULL              | auto_increment                                |
+| film_id      | smallint unsigned  | NO   | MUL | NULL              |                                               |
+| store_id     | tinyint unsigned   | NO   | MUL | NULL              |                                               |
+| last_update  | timestamp          | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++--------------+--------------------+------+-----+-------------------+-----------------------------------------------+
+4 rows in set (0.0035 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > desc film;
++----------------------+---------------------------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+| Field                | Type                                                                | Null | Key | Default           | Extra                                         |
++----------------------+---------------------------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+| film_id              | smallint unsigned                                                   | NO   | PRI | NULL              | auto_increment                                |
+| title                | varchar(128)                                                        | NO   | MUL | NULL              |                                               |
+| description          | text                                                                | YES  |     | NULL              |                                               |
+| release_year         | year                                                                | YES  |     | NULL              |                                               |
+| language_id          | tinyint unsigned                                                    | NO   | MUL | NULL              |                                               |
+| original_language_id | tinyint unsigned                                                    | YES  | MUL | NULL              |                                               |
+| rental_duration      | tinyint unsigned                                                    | NO   |     | 3                 |                                               |
+| rental_rate          | decimal(4,2)                                                        | NO   |     | 4.99              |                                               |
+| length               | smallint unsigned                                                   | YES  |     | NULL              |                                               |
+| replacement_cost     | decimal(5,2)                                                        | NO   |     | 19.99             |                                               |
+| rating               | enum('G','PG','PG-13','R','NC-17')                                  | YES  |     | G                 |                                               |
+| special_features     | set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes') | YES  |     | NULL              |                                               |
+| last_update          | timestamp                                                           | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++----------------------+---------------------------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+13 rows in set (0.0034 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > select a.title b.inventory_id from film a inner join inventory b on a.film_id=b.film_id limit 100;
+ERROR: 2013 (HY000): Lost connection to MySQL server during query
+The global session got disconnected..
+Attempting to reconnect to 'mysql://root@localhost:3306/sakila'..
+The global session was successfully reconnected.
+ MySQL  localhost:3306 ssl  sakila  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Closing old connection...
+Your MySQL connection id is 10
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > use sakila;
+Default schema set to `sakila`.
+Fetching global names, object names from `sakila` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  sakila  SQL > select a.title b.inventory_id from film a inner join inventory b on a.film_id=b.film_id limit 100;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '.inventory_id from film a inner join inventory b on a.film_id=b.film_id limit 10' at line 1
+ MySQL  localhost:3306 ssl  sakila  SQL > select a.title, b.inventory_id from film a inner join inventory b on a.film_id=b.film_id limit 100;
++---------------------+--------------+
+| title               | inventory_id |
++---------------------+--------------+
+| ACADEMY DINOSAUR    |            1 |
+| ACADEMY DINOSAUR    |            2 |
+| ACADEMY DINOSAUR    |            3 |
+| ACADEMY DINOSAUR    |            4 |
+| ACADEMY DINOSAUR    |            5 |
+| ACADEMY DINOSAUR    |            6 |
+| ACADEMY DINOSAUR    |            7 |
+| ACADEMY DINOSAUR    |            8 |
+| ACE GOLDFINGER      |            9 |
+| ACE GOLDFINGER      |           10 |
+| ACE GOLDFINGER      |           11 |
+| ADAPTATION HOLES    |           12 |
+| ADAPTATION HOLES    |           13 |
+| ADAPTATION HOLES    |           14 |
+| ADAPTATION HOLES    |           15 |
+| AFFAIR PREJUDICE    |           16 |
+| AFFAIR PREJUDICE    |           17 |
+| AFFAIR PREJUDICE    |           18 |
+| AFFAIR PREJUDICE    |           19 |
+| AFFAIR PREJUDICE    |           20 |
+| AFFAIR PREJUDICE    |           21 |
+| AFFAIR PREJUDICE    |           22 |
+| AFRICAN EGG         |           23 |
+| AFRICAN EGG         |           24 |
+| AFRICAN EGG         |           25 |
+| AGENT TRUMAN        |           26 |
+| AGENT TRUMAN        |           27 |
+| AGENT TRUMAN        |           28 |
+| AGENT TRUMAN        |           29 |
+| AGENT TRUMAN        |           30 |
+| AGENT TRUMAN        |           31 |
+| AIRPLANE SIERRA     |           32 |
+| AIRPLANE SIERRA     |           33 |
+| AIRPLANE SIERRA     |           34 |
+| AIRPLANE SIERRA     |           35 |
+| AIRPLANE SIERRA     |           36 |
+| AIRPORT POLLOCK     |           37 |
+| AIRPORT POLLOCK     |           38 |
+| AIRPORT POLLOCK     |           39 |
+| AIRPORT POLLOCK     |           40 |
+| ALABAMA DEVIL       |           41 |
+| ALABAMA DEVIL       |           42 |
+| ALABAMA DEVIL       |           43 |
+| ALABAMA DEVIL       |           44 |
+| ALABAMA DEVIL       |           45 |
+| ALADDIN CALENDAR    |           46 |
+| ALADDIN CALENDAR    |           47 |
+| ALADDIN CALENDAR    |           48 |
+| ALADDIN CALENDAR    |           49 |
+| ALADDIN CALENDAR    |           50 |
+| ALADDIN CALENDAR    |           51 |
+| ALADDIN CALENDAR    |           52 |
+| ALAMO VIDEOTAPE     |           53 |
+| ALAMO VIDEOTAPE     |           54 |
+| ALAMO VIDEOTAPE     |           55 |
+| ALAMO VIDEOTAPE     |           56 |
+| ALAMO VIDEOTAPE     |           57 |
+| ALAMO VIDEOTAPE     |           58 |
+| ALAMO VIDEOTAPE     |           59 |
+| ALASKA PHANTOM      |           60 |
+| ALASKA PHANTOM      |           61 |
+| ALASKA PHANTOM      |           62 |
+| ALASKA PHANTOM      |           63 |
+| ALASKA PHANTOM      |           64 |
+| ALASKA PHANTOM      |           65 |
+| ALASKA PHANTOM      |           66 |
+| ALI FOREVER         |           67 |
+| ALI FOREVER         |           68 |
+| ALI FOREVER         |           69 |
+| ALI FOREVER         |           70 |
+| ALIEN CENTER        |           71 |
+| ALIEN CENTER        |           72 |
+| ALIEN CENTER        |           73 |
+| ALIEN CENTER        |           74 |
+| ALIEN CENTER        |           75 |
+| ALIEN CENTER        |           76 |
+| ALLEY EVOLUTION     |           77 |
+| ALLEY EVOLUTION     |           78 |
+| ALLEY EVOLUTION     |           79 |
+| ALLEY EVOLUTION     |           80 |
+| ALONE TRIP          |           81 |
+| ALONE TRIP          |           82 |
+| ALONE TRIP          |           83 |
+| ALONE TRIP          |           84 |
+| ALONE TRIP          |           85 |
+| ALONE TRIP          |           86 |
+| ALTER VICTORY       |           87 |
+| ALTER VICTORY       |           88 |
+| ALTER VICTORY       |           89 |
+| ALTER VICTORY       |           90 |
+| ALTER VICTORY       |           91 |
+| ALTER VICTORY       |           92 |
+| AMADEUS HOLY        |           93 |
+| AMADEUS HOLY        |           94 |
+| AMADEUS HOLY        |           95 |
+| AMADEUS HOLY        |           96 |
+| AMADEUS HOLY        |           97 |
+| AMADEUS HOLY        |           98 |
+| AMELIE HELLFIGHTERS |           99 |
+| AMELIE HELLFIGHTERS |          100 |
++---------------------+--------------+
+100 rows in set (0.0108 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > show tables;
++----------------------------+
+| Tables_in_sakila           |
++----------------------------+
+| actor                      |
+| actor_info                 |
+| address                    |
+| category                   |
+| city                       |
+| country                    |
+| customer                   |
+| customer_list              |
+| film                       |
+| film_actor                 |
+| film_category              |
+| film_list                  |
+| film_text                  |
+| inventory                  |
+| language                   |
+| nicer_but_slower_film_list |
+| payment                    |
+| rental                     |
+| sales_by_film_category     |
+| sales_by_store             |
+| staff                      |
+| staff_list                 |
+| store                      |
++----------------------------+
+23 rows in set (0.0024 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > desc customer;
++-------------+-------------------+------+-----+-------------------+-----------------------------------------------+
+| Field       | Type              | Null | Key | Default           | Extra                                         |
++-------------+-------------------+------+-----+-------------------+-----------------------------------------------+
+| customer_id | smallint unsigned | NO   | PRI | NULL              | auto_increment                                |
+| store_id    | tinyint unsigned  | NO   | MUL | NULL              |                                               |
+| first_name  | varchar(45)       | NO   |     | NULL              |                                               |
+| last_name   | varchar(45)       | NO   | MUL | NULL              |                                               |
+| email       | varchar(50)       | YES  |     | NULL              |                                               |
+| address_id  | smallint unsigned | NO   | MUL | NULL              |                                               |
+| active      | tinyint(1)        | NO   |     | 1                 |                                               |
+| create_date | datetime          | NO   |     | NULL              |                                               |
+| last_update | timestamp         | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++-------------+-------------------+------+-----+-------------------+-----------------------------------------------+
+9 rows in set (0.0041 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > desc customer_list;
++----------+-------------------+------+-----+---------+-------+
+| Field    | Type              | Null | Key | Default | Extra |
++----------+-------------------+------+-----+---------+-------+
+| ID       | smallint unsigned | NO   |     | 0       |       |
+| name     | varchar(91)       | YES  |     | NULL    |       |
+| address  | varchar(50)       | NO   |     | NULL    |       |
+| zip code | varchar(10)       | YES  |     | NULL    |       |
+| phone    | varchar(20)       | NO   |     | NULL    |       |
+| city     | varchar(50)       | NO   |     | NULL    |       |
+| country  | varchar(50)       | NO   |     | NULL    |       |
+| notes    | varchar(6)        | NO   |     |         |       |
+| SID      | tinyint unsigned  | NO   |     | NULL    |       |
++----------+-------------------+------+-----+---------+-------+
+9 rows in set (0.0127 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > desc payment;
++--------------+-------------------+------+-----+-------------------+-----------------------------------------------+
+| Field        | Type              | Null | Key | Default           | Extra                                         |
++--------------+-------------------+------+-----+-------------------+-----------------------------------------------+
+| payment_id   | smallint unsigned | NO   | PRI | NULL              | auto_increment                                |
+| customer_id  | smallint unsigned | NO   | MUL | NULL              |                                               |
+| staff_id     | tinyint unsigned  | NO   | MUL | NULL              |                                               |
+| rental_id    | int               | YES  | MUL | NULL              |                                               |
+| amount       | decimal(5,2)      | NO   |     | NULL              |                                               |
+| payment_date | datetime          | NO   |     | NULL              |                                               |
+| last_update  | timestamp         | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++--------------+-------------------+------+-----+-------------------+-----------------------------------------------+
+7 rows in set (0.0037 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL > ***select a.first_name, a.last_name, b.payment_id, b.amount from customer a inner join payment b on a.customer_id=b.customer_id limit 100;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '***select a.first_name, a.last_name, b.payment_id, b.amount from customer a inne' at line 1
+ MySQL  localhost:3306 ssl  sakila  SQL > select a.first_name, a.last_name, b.payment_id, b.amount from customer a inner join payment b on a.customer_id=b.customer_id limit 100;
++------------+-----------+------------+--------+
+| first_name | last_name | payment_id | amount |
++------------+-----------+------------+--------+
+| MARY       | SMITH     |          1 |   2.99 |
+| MARY       | SMITH     |          2 |   0.99 |
+| MARY       | SMITH     |          3 |   5.99 |
+| MARY       | SMITH     |          4 |   0.99 |
+| MARY       | SMITH     |          5 |   9.99 |
+| MARY       | SMITH     |          6 |   4.99 |
+| MARY       | SMITH     |          7 |   4.99 |
+| MARY       | SMITH     |          8 |   0.99 |
+| MARY       | SMITH     |          9 |   3.99 |
+| MARY       | SMITH     |         10 |   5.99 |
+| MARY       | SMITH     |         11 |   5.99 |
+| MARY       | SMITH     |         12 |   4.99 |
+| MARY       | SMITH     |         13 |   4.99 |
+| MARY       | SMITH     |         14 |   7.99 |
+| MARY       | SMITH     |         15 |   2.99 |
+| MARY       | SMITH     |         16 |   4.99 |
+| MARY       | SMITH     |         17 |   4.99 |
+| MARY       | SMITH     |         18 |   0.99 |
+| MARY       | SMITH     |         19 |   0.99 |
+| MARY       | SMITH     |         20 |   2.99 |
+| MARY       | SMITH     |         21 |   2.99 |
+| MARY       | SMITH     |         22 |   4.99 |
+| MARY       | SMITH     |         23 |   3.99 |
+| MARY       | SMITH     |         24 |   0.99 |
+| MARY       | SMITH     |         25 |   4.99 |
+| MARY       | SMITH     |         26 |   0.99 |
+| MARY       | SMITH     |         27 |   0.99 |
+| MARY       | SMITH     |         28 |   2.99 |
+| MARY       | SMITH     |         29 |   0.99 |
+| MARY       | SMITH     |         30 |   1.99 |
+| MARY       | SMITH     |         31 |   2.99 |
+| MARY       | SMITH     |         32 |   5.99 |
+| PATRICIA   | JOHNSON   |         33 |   4.99 |
+| PATRICIA   | JOHNSON   |         34 |   2.99 |
+| PATRICIA   | JOHNSON   |         35 |   2.99 |
+| PATRICIA   | JOHNSON   |         36 |   6.99 |
+| PATRICIA   | JOHNSON   |         37 |   4.99 |
+| PATRICIA   | JOHNSON   |         38 |   5.99 |
+| PATRICIA   | JOHNSON   |         39 |   5.99 |
+| PATRICIA   | JOHNSON   |         40 |   5.99 |
+| PATRICIA   | JOHNSON   |         41 |   2.99 |
+| PATRICIA   | JOHNSON   |         42 |   5.99 |
+| PATRICIA   | JOHNSON   |         43 |   4.99 |
+| PATRICIA   | JOHNSON   |         44 |  10.99 |
+| PATRICIA   | JOHNSON   |         45 |   0.99 |
+| PATRICIA   | JOHNSON   |         46 |   6.99 |
+| PATRICIA   | JOHNSON   |         47 |   6.99 |
+| PATRICIA   | JOHNSON   |         48 |   2.99 |
+| PATRICIA   | JOHNSON   |         49 |   0.99 |
+| PATRICIA   | JOHNSON   |         50 |   0.99 |
+| PATRICIA   | JOHNSON   |         51 |   5.99 |
+| PATRICIA   | JOHNSON   |         52 |   6.99 |
+| PATRICIA   | JOHNSON   |         53 |   2.99 |
+| PATRICIA   | JOHNSON   |         54 |   2.99 |
+| PATRICIA   | JOHNSON   |         55 |   2.99 |
+| PATRICIA   | JOHNSON   |         56 |   4.99 |
+| PATRICIA   | JOHNSON   |         57 |   5.99 |
+| PATRICIA   | JOHNSON   |         58 |   4.99 |
+| PATRICIA   | JOHNSON   |         59 |   4.99 |
+| LINDA      | WILLIAMS  |         60 |   1.99 |
+| LINDA      | WILLIAMS  |         61 |   2.99 |
+| LINDA      | WILLIAMS  |         62 |   8.99 |
+| LINDA      | WILLIAMS  |         63 |   6.99 |
+| LINDA      | WILLIAMS  |         64 |   6.99 |
+| LINDA      | WILLIAMS  |         65 |   2.99 |
+| LINDA      | WILLIAMS  |         66 |   4.99 |
+| LINDA      | WILLIAMS  |         67 |   4.99 |
+| LINDA      | WILLIAMS  |         68 |   5.99 |
+| LINDA      | WILLIAMS  |         69 |  10.99 |
+| LINDA      | WILLIAMS  |         70 |   7.99 |
+| LINDA      | WILLIAMS  |         71 |   6.99 |
+| LINDA      | WILLIAMS  |         72 |   4.99 |
+| LINDA      | WILLIAMS  |         73 |   4.99 |
+| LINDA      | WILLIAMS  |         74 |   2.99 |
+| LINDA      | WILLIAMS  |         75 |   1.99 |
+| LINDA      | WILLIAMS  |         76 |   3.99 |
+| LINDA      | WILLIAMS  |         77 |   2.99 |
+| LINDA      | WILLIAMS  |         78 |   4.99 |
+| LINDA      | WILLIAMS  |         79 |   5.99 |
+| LINDA      | WILLIAMS  |         80 |   4.99 |
+| LINDA      | WILLIAMS  |         81 |   8.99 |
+| LINDA      | WILLIAMS  |         82 |   2.99 |
+| LINDA      | WILLIAMS  |         83 |   8.99 |
+| LINDA      | WILLIAMS  |         84 |   0.99 |
+| LINDA      | WILLIAMS  |         85 |   2.99 |
+| BARBARA    | JONES     |         86 |   4.99 |
+| BARBARA    | JONES     |         87 |   0.99 |
+| BARBARA    | JONES     |         88 |   2.99 |
+| BARBARA    | JONES     |         89 |   0.99 |
+| BARBARA    | JONES     |         90 |   0.99 |
+| BARBARA    | JONES     |         91 |   5.99 |
+| BARBARA    | JONES     |         92 |   2.99 |
+| BARBARA    | JONES     |         93 |   2.99 |
+| BARBARA    | JONES     |         94 |   3.99 |
+| BARBARA    | JONES     |         95 |   5.99 |
+| BARBARA    | JONES     |         96 |   5.99 |
+| BARBARA    | JONES     |         97 |   0.99 |
+| BARBARA    | JONES     |         98 |   2.99 |
+| BARBARA    | JONES     |         99 |   4.99 |
+| BARBARA    | JONES     |        100 |   2.99 |
++------------+-----------+------------+--------+
+100 rows in set (0.0149 sec)
+ MySQL  localhost:3306 ssl  sakila  SQL >

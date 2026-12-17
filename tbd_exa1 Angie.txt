@@ -1,0 +1,140 @@
+tbd_exa1 Angie
+MySQL Shell 26.7.1
+
+Copyright (c) 2016, 2026, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 8
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > create database tbd_exa1;
+Query OK, 1 row affected (0.0059 sec)
+ MySQL  localhost:3306 ssl  SQL > show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| tbd_exa1           |
+| unidad1            |
+| world              |
++--------------------+
+8 rows in set (0.0015 sec)
+ MySQL  localhost:3306 ssl  SQL > use tbd_exa1
+Default schema set to `tbd_exa1`.
+Fetching global names, object names from `tbd_exa1` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > show tables;
+Empty set (0.0054 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create table colegio
+                                         ->
+                                         ->
+                                         ->
+                                         ->
+                                         ->
+                                         ->
+                                         ->
+                                         ->
+                                         ->
+                                         ->
+                                         ->
+                                         ->
+                                         ->
+                                         ->
+                                         -> (id_colegio int not null auto_increment primary key,
+                                         -> nombre varchar(50);
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 17
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create table colegio               (id_colegio int not null auto_increment primary key, nombre varchar(50) not null);
+Query OK, 0 rows affected (0.0172 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create table profesor(
+                                         -> id_profesor int not null auto_increment primary key,
+                                         -> nombre varchar(50) not null,
+                                         -> aula varchar(50) not null,
+                                         -> curso varchar(50) not null,
+                                         -> id_colegio int not null,
+                                         -> foreign key (id_colegio) references colegio(id_colegio));
+Query OK, 0 rows affected (0.0183 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create table asignatura(
+                                         -> id_asignatura int not null auto_increment primary key,
+                                         -> asignatura varchar(50) not null);
+Query OK, 0 rows affected (0.0164 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create table asignatura_profesor(
+                                         -> id_asignatura int not null,
+                                         -> id_profesor int not null,
+                                         -> primary key (id_asignatura, id_profesor),
+                                         -> foreign key (id_asignatura) references asignatura(id_asignatura),
+                                         -> foreign key (id_profesor) references profesor(id_profesor);
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 6
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create table editorial(
+                                         -> id_editoria int not null auto_increment primary key,
+                                         -> editorial varchar(100) not null);
+Query OK, 0 rows affected (0.0147 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create table libro(
+                                         -> id_libro int not null auto_increment primary key,
+                                         -> libro varchar(100) not null,
+                                         -> id_editoria int not null,
+                                         -> forgein key (id_editoria) references editorial(id_editora));
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'key (id_editoria) references editorial(id_editora))' at line 5
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create table libro( id_libro int not null auto_increment primary key, libro varchar(100) not null, id_editoria int not null, forgein key (id_editoria) references editorial(id_editoria));
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'key (id_editoria) references editorial(id_editoria))' at line 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create table libro( id_libro int not null auto_increment primary key, libro varchar(100) not null, id_editoria int not null, foreign key (id_editoria) references editorial(id_editoria));
+Query OK, 0 rows affected (0.0162 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create table asignatura_profesor( id_asignatura int not null, id_profesor int not null, primary key (id_asignatura, id_profesor), foreign key (id_asignatura) references asignatura(id_asignatura), foreign key (id_profesor) references profesor(id_profesor));
+Query OK, 0 rows affected (0.0173 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create table prestamo(
+                                         -> id_prestamo int not null auto
+                                         -> _;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'auto
+_' at line 2
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create table prestamo(
+                                         -> id_prestamo int not null auto_increment primary key,
+                                         -> id_asignatura int not null,
+                                         -> id_profesor int not null,
+                                         -> id_libro int not null,
+                                         -> fecha_prestamo date not null,
+                                         -> foreign key (id_asignatura, id_profesor) references asignatura_profesor(id_asignatura,id_profesor),
+                                         -> foreign key (id_libro) references libro(id_libro));
+Query OK, 0 rows affected (0.0234 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > show tbd_exa1;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'tbd_exa1' at line 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > show tables;
++---------------------+
+| Tables_in_tbd_exa1  |
++---------------------+
+| asignatura          |
+| asignatura_profesor |
+| colegio             |
+| editorial           |
+| libro               |
+| prestamo            |
+| profesor            |
++---------------------+
+7 rows in set (0.0014 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > insert into colegio(nombre)
+                                         -> values("C.P Cervantes"),
+                                         -> ("C.P Quevedo);
+                                         "> ;
+                                         "> ";
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 5
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > insert into colegio(nombre) values("C.P Cervantes"), ("C.P Quevedo");
+Query OK, 2 rows affected (0.0079 sec)
+
+Records: 2  Duplicates: 0  Warnings: 0
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > insert into profesor(nombre,aula,curso,id_colegio)
+                                         -> values
+                                         -> ("Juan Perez","1.A01","1er Grado",1),
+                                         -> ("Alicia Garcia","1.B01","1er Grado",1),
+                                         -> ("Andres Fernandez","1.A01","2do Grado",1),
+                                         -> ("Juan Mendez", "2.B01","1er Grado",2);
+Query OK, 4 rows affected (0.0052 sec)
+
+Records: 4  Duplicates: 0  Warnings: 0
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > insert into asignatura(asignatura) values
+                                         -> ("Pensamiento logico"),("Escritura"),("Pensamiento Numerico"),("Pensamiento espacial, temporal y causal"),("escritua

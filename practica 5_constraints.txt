@@ -1,0 +1,183 @@
+practica 5_constraints
+Angie Arellanes
+MySQL Shell 26.7.1
+
+Copyright (c) 2016, 2026, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 21
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| unidad1            |
+| world              |
++--------------------+
+7 rows in set (0.0011 sec)
+ MySQL  localhost:3306 ssl  SQL > use unidad1;
+Default schema set to `unidad1`.
+Fetching global names, object names from `unidad1` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  unidad1  SQL > show tables;
++-------------------+
+| Tables_in_unidad1 |
++-------------------+
+| bd                |
++-------------------+
+1 row in set (0.0013 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > create table Playera(
+                                        -> id_playera int not null key auto_increment,
+                                        -> marca varchar(50) not null,
+                                        -> modelo varchar(50) not null,
+                                        -> material varchar(50) not null,
+                                        -> talla varchar(50));
+Query OK, 0 rows affected (0.0424 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > insert into Playera(marca, modelo, material, talla)
+                                        -> values("xxx". "xxx", "algodon", "chica"
+                                        -> );
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '. "xxx", "algodon", "chica"
+)' at line 2
+ MySQL  localhost:3306 ssl  unidad1  SQL > talla enum("x-small","small","medium","large","x-large","xx-large"));
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'talla enum("x-small","small","medium","large","x-large","xx-large"))' at line 1
+ MySQL  localhost:3306 ssl  unidad1  SQL > create table Playera( id_playera int not null key auto_increment, marca varchar(50) not null, modelo varchar(50) not null, material varchar(50) not null,
+                                        -> talla enum("x-small","small","medium","large","x-large","xx-large"));
+ERROR: 1050 (42S01): Table 'playera' already exists
+ MySQL  localhost:3306 ssl  unidad1  SQL > drop playera;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'playera' at line 1
+ MySQL  localhost:3306 ssl  unidad1  SQL > drop table playera;
+Query OK, 0 rows affected (0.0218 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > create table Playera( id_playera int not null key auto_increment, marca varchar(50) not null, modelo varchar(50) not null, material varchar(50) not null, talla enum("x-small","small","medium","large","x-large","xx-large"));
+Query OK, 0 rows affected (0.0179 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > desc playera;
++------------+---------------------------------------------------------------+------+-----+---------+----------------+
+| Field      | Type                                                          | Null | Key | Default | Extra          |
++------------+---------------------------------------------------------------+------+-----+---------+----------------+
+| id_playera | int                                                           | NO   | PRI | NULL    | auto_increment |
+| marca      | varchar(50)                                                   | NO   |     | NULL    |                |
+| modelo     | varchar(50)                                                   | NO   |     | NULL    |                |
+| material   | varchar(50)                                                   | NO   |     | NULL    |                |
+| talla      | enum('x-small','small','medium','large','x-large','xx-large') | YES  |     | NULL    |                |
++------------+---------------------------------------------------------------+------+-----+---------+----------------+
+5 rows in set (0.0040 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > insert into playera(marca, modelo, material, talla) value("adidas","algo","algodon","small");
+Query OK, 1 row affected (0.0075 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > select*from playera;
++------------+--------+--------+----------+-------+
+| id_playera | marca  | modelo | material | talla |
++------------+--------+--------+----------+-------+
+|          1 | adidas | algo   | algodon  | small |
++------------+--------+--------+----------+-------+
+1 row in set (0.0026 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > show tables;
++-------------------+
+| Tables_in_unidad1 |
++-------------------+
+| bd                |
+| playera           |
++-------------------+
+2 rows in set (0.0015 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > create table empleado(
+                                        -> id_empleado int not null key auto_increment,
+                                        -> nombre varchar(50) not null,
+                                        -> apellidos varchar(50) not null,
+                                        -> salario decimarl(10,2) check(salario>0));
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'decimarl(10,2) check(salario>0))' at line 5
+ MySQL  localhost:3306 ssl  unidad1  SQL > create table empleado( id_empleado int not null key auto_increment, nombre varchar(50) not null, apellidos varchar(50) not null, salario decimal(10,2) check(salario>0));
+Query OK, 0 rows affected (0.0154 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > desc empleado;
++-------------+---------------+------+-----+---------+----------------+
+| Field       | Type          | Null | Key | Default | Extra          |
++-------------+---------------+------+-----+---------+----------------+
+| id_empleado | int           | NO   | PRI | NULL    | auto_increment |
+| nombre      | varchar(50)   | NO   |     | NULL    |                |
+| apellidos   | varchar(50)   | NO   |     | NULL    |                |
+| salario     | decimal(10,2) | YES  |     | NULL    |                |
++-------------+---------------+------+-----+---------+----------------+
+4 rows in set (0.0018 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > insert into empleado(nombre, apellidos, salario)
+                                        -> value("juan","perez",0);
+ERROR: 3819 (HY000): Check constraint 'empleado_chk_1' is violated.
+ MySQL  localhost:3306 ssl  unidad1  SQL > show create table empleado;
++----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table    | Create Table                                                                                                                                                                                                                                                                                                                                |
++----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| empleado | CREATE TABLE `empleado` (
+  `id_empleado` int NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(50) NOT NULL,
+  `apellidos` varchar(50) NOT NULL,
+  `salario` decimal(10,2) DEFAULT NULL,
+  PRIMARY KEY (`id_empleado`),
+  CONSTRAINT `empleado_chk_1` CHECK ((`salario` > 0))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++----------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.0024 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > insert into empleado(nombre, apellidos, salario) value("juan","perez",10);
+Query OK, 1 row affected (0.0041 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > show table empleado;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'empleado' at line 1
+ MySQL  localhost:3306 ssl  unidad1  SQL > select~from empleado;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from empleado' at line 1
+ MySQL  localhost:3306 ssl  unidad1  SQL > select*from empleado;
++-------------+--------+-----------+---------+
+| id_empleado | nombre | apellidos | salario |
++-------------+--------+-----------+---------+
+|           1 | juan   | perez     |   10.00 |
++-------------+--------+-----------+---------+
+1 row in set (0.0006 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > show tables;
++-------------------+
+| Tables_in_unidad1 |
++-------------------+
+| bd                |
+| empleado          |
+| playera           |
++-------------------+
+3 rows in set (0.0013 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > create table vehiculo2(
+                                        -> id_vehiculo int not null key auto_increment,
+                                        -> colores enum("azul","rosa","rojo","amarillo","negro","verde"),
+                                        -> precio decimal(6,2) check(precio>0));
+Query OK, 0 rows affected (0.0174 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > insert into vehiculo2(colores, precio) value("azul",999999);
+ERROR: 1264 (22003): Out of range value for column 'precio' at row 1
+ MySQL  localhost:3306 ssl  unidad1  SQL > drop vehiculo2;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'vehiculo2' at line 1
+ MySQL  localhost:3306 ssl  unidad1  SQL > show tables;
++-------------------+
+| Tables_in_unidad1 |
++-------------------+
+| bd                |
+| empleado          |
+| playera           |
+| vehiculo2         |
++-------------------+
+4 rows in set (0.0016 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > drop vehiculo2;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'vehiculo2' at line 1
+ MySQL  localhost:3306 ssl  unidad1  SQL > drop table vehiculo2;
+Query OK, 0 rows affected (0.0107 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > create table vehiculo2( id_vehiculo int not null key auto_increment, colores enum("azul","rosa","rojo","amarillo","negro","verde"), precio decimal(8,2) check(precio>0));
+Query OK, 0 rows affected (0.0151 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > insert into vehiculo2(colores, precio) value("azul",9999999);
+ERROR: 1264 (22003): Out of range value for column 'precio' at row 1
+ MySQL  localhost:3306 ssl  unidad1  SQL > insert into vehiculo2(colores, precio) value("azul",999999);
+Query OK, 1 row affected (0.0046 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL > select*from vehiculo2;
++-------------+---------+-----------+
+| id_vehiculo | colores | precio    |
++-------------+---------+-----------+
+|           1 | azul    | 999999.00 |
++-------------+---------+-----------+
+1 row in set (0.0009 sec)
+ MySQL  localhost:3306 ssl  unidad1  SQL >
