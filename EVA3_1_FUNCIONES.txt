@@ -1,0 +1,40 @@
+EVA3_1_FUNCIONES
+ANGIE ARELLANES
+
+MySQL Shell 26.7.1
+
+Copyright (c) 2016, 2026, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 40
+Server version: 8.0.46 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > create database tallerbd3;
+Query OK, 1 row affected (0.0162 sec)
+ MySQL  localhost:3306 ssl  SQL > use tallerbd3;
+Default schema set to `tallerbd3`.
+Fetching global names, object names from `tallerbd3` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  tallerbd3  SQL > \drop function hola;
+Unknown command: '\drop function hola;'
+ MySQL  localhost:3306 ssl  tallerbd3  SQL > drop function hola;
+Query OK, 0 rows affected (0.0298 sec)
+ MySQL  localhost:3306 ssl  tallerbd3  SQL > select hola("Angie");
++---------------+
+| hola("Angie") |
++---------------+
+| hola Angie    |
++---------------+
+1 row in set (0.0078 sec)
+ MySQL  localhost:3306 ssl  tallerbd3  SQL > select mostrar_mensaje("Angie");
++--------------------------+
+| mostrar_mensaje("Angie") |
++--------------------------+
+| Hola Angie               |
++--------------------------+
+1 row in set (0.0026 sec)
+ MySQL  localhost:3306 ssl  tallerbd3  SQL >
